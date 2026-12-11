@@ -1,0 +1,58 @@
+[
+  {
+    "precision": "FP16",
+    "prefix_tokens": 2035,
+    "eval_tokens": 63,
+    "raw_fp16_bytes": 58347520,
+    "compressed_bytes": 53039455,
+    "compression_ratio": 1.1,
+    "perplexity": 91.6636,
+    "ppl_delta_pct": 0.0,
+    "top1_agreement": 1.0,
+    "kl_divergence": -0.0,
+    "k_layer0_cosine": 1.0,
+    "v_layer0_cosine": 1.0
+  },
+  {
+    "precision": "BF16",
+    "prefix_tokens": 2035,
+    "eval_tokens": 63,
+    "raw_fp16_bytes": 58347520,
+    "compressed_bytes": 44596961,
+    "compression_ratio": 1.308,
+    "perplexity": 91.6791,
+    "ppl_delta_pct": 0.017,
+    "top1_agreement": 1.0,
+    "kl_divergence": 0.002197,
+    "k_layer0_cosine": 0.999999,
+    "v_layer0_cosine": 0.999999
+  },
+  {
+    "precision": "INT8",
+    "prefix_tokens": 2035,
+    "eval_tokens": 63,
+    "raw_fp16_bytes": 58347520,
+    "compressed_bytes": 24352402,
+    "compression_ratio": 2.396,
+    "perplexity": 91.6134,
+    "ppl_delta_pct": -0.055,
+    "top1_agreement": 0.9677,
+    "kl_divergence": 0.015283,
+    "k_layer0_cosine": 0.999962,
+    "v_layer0_cosine": 0.999948
+  },
+  {
+    "precision": "INT4",
+    "prefix_tokens": 2035,
+    "eval_tokens": 63,
+    "raw_fp16_bytes": 58347520,
+    "compressed_bytes": 7179105,
+    "compression_ratio": 8.127,
+    "perplexity": 108.8837,
+    "ppl_delta_pct": 18.786,
+    "top1_agreement": 0.8871,
+    "kl_divergence": 8.656352,
+    "k_layer0_cosine": 0.997762,
+    "v_layer0_cosine": 0.983912
+  }
+]

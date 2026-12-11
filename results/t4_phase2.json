@@ -1,0 +1,148 @@
+{
+  "env": {
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "zstandard": "0.25.0",
+    "gpu": "Tesla T4",
+    "vram_gb": 15.64,
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  "benchmarks": [
+    {
+      "ctx_target": 4096,
+      "actual_tokens": 4054,
+      "init_prefill_ms": 684.25,
+      "inc_turn_p50_ms": 535.96,
+      "inc_turn_p95_ms": 1140.64,
+      "peak_vram_mb": 14741.8,
+      "full": {
+        "FP16": {
+          "bytes": 116236453,
+          "enc_ms": 863.73,
+          "dec_ms": 725.84
+        },
+        "INT8": {
+          "bytes": 40763972,
+          "enc_ms": 1377.0,
+          "dec_ms": 599.88
+        }
+      },
+      "delta_80tok": {
+        "FP16": {
+          "bytes": 2293922,
+          "enc_ms": 11.3,
+          "dec_ms": 11.28
+        },
+        "INT8": {
+          "bytes": 837381,
+          "enc_ms": 22.04,
+          "dec_ms": 7.2
+        }
+      }
+    },
+    {
+      "ctx_target": 8192,
+      "actual_tokens": 8107,
+      "init_prefill_ms": 1454.99,
+      "inc_turn_p50_ms": 529.2,
+      "inc_turn_p95_ms": 600.19,
+      "peak_vram_mb": 5901.3,
+      "full": {
+        "FP16": {
+          "bytes": 232444069,
+          "enc_ms": 1700.08,
+          "dec_ms": 1089.65
+        },
+        "INT8": {
+          "bytes": 77045309,
+          "enc_ms": 1648.45,
+          "dec_ms": 665.44
+        }
+      },
+      "delta_80tok": {
+        "FP16": {
+          "bytes": 2293922,
+          "enc_ms": 7.83,
+          "dec_ms": 7.76
+        },
+        "INT8": {
+          "bytes": 816723,
+          "enc_ms": 11.63,
+          "dec_ms": 5.39
+        }
+      }
+    },
+    {
+      "ctx_target": 16384,
+      "actual_tokens": 16219,
+      "init_prefill_ms": 4169.53,
+      "inc_turn_p50_ms": 769.04,
+      "inc_turn_p95_ms": 820.13,
+      "peak_vram_mb": 7771.1,
+      "full": {
+        "FP16": {
+          "bytes": 465031334,
+          "enc_ms": 3113.19,
+          "dec_ms": 2298.9
+        },
+        "INT8": {
+          "bytes": 148197269,
+          "enc_ms": 3246.2,
+          "dec_ms": 1295.59
+        }
+      },
+      "delta_80tok": {
+        "FP16": {
+          "bytes": 2293922,
+          "enc_ms": 8.24,
+          "dec_ms": 8.22
+        },
+        "INT8": {
+          "bytes": 790875,
+          "enc_ms": 11.69,
+          "dec_ms": 5.34
+        }
+      }
+    },
+    {
+      "ctx_target": 32768,
+      "actual_tokens": 32437,
+      "init_prefill_ms": 12672.64,
+      "inc_turn_p50_ms": 1266.68,
+      "inc_turn_p95_ms": 1307.29,
+      "peak_vram_mb": 11512.9,
+      "full": {
+        "FP16": {
+          "bytes": 930033830,
+          "enc_ms": 5859.89,
+          "dec_ms": 4530.78
+        },
+        "INT8": {
+          "bytes": 279753838,
+          "enc_ms": 7489.53,
+          "dec_ms": 2596.72
+        }
+      },
+      "delta_80tok": {
+        "FP16": {
+          "bytes": 2293922,
+          "enc_ms": 9.07,
+          "dec_ms": 9.09
+        },
+        "INT8": {
+          "bytes": 772039,
+          "enc_ms": 13.34,
+          "dec_ms": 5.81
+        }
+      }
+    }
+  ],
+  "equivalence_20turn": {
+    "turns": 20,
+    "fp16_exact_match": 20,
+    "int8_exact_match": 20,
+    "fp16_agreement": 1.0,
+    "int8_agreement": 1.0
+  }
+}

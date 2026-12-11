@@ -1,0 +1,98 @@
+{
+  "prompts": [
+    {
+      "prompt": "technical_prose",
+      "tokens": 386,
+      "precision": "FP16",
+      "max_logit_diff": 0.0,
+      "mean_logit_diff": 0.0,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.0
+    },
+    {
+      "prompt": "technical_prose",
+      "tokens": 386,
+      "precision": "INT8",
+      "max_logit_diff": 0.87744,
+      "mean_logit_diff": 0.08001,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.02417
+    },
+    {
+      "prompt": "python_code",
+      "tokens": 1246,
+      "precision": "FP16",
+      "max_logit_diff": 0.0,
+      "mean_logit_diff": 0.0,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.0
+    },
+    {
+      "prompt": "python_code",
+      "tokens": 1246,
+      "precision": "INT8",
+      "max_logit_diff": 2.35156,
+      "mean_logit_diff": 0.274366,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.089853
+    },
+    {
+      "prompt": "math_reasoning",
+      "tokens": 833,
+      "precision": "FP16",
+      "max_logit_diff": 0.0,
+      "mean_logit_diff": 0.0,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.0
+    },
+    {
+      "prompt": "math_reasoning",
+      "tokens": 833,
+      "precision": "INT8",
+      "max_logit_diff": 0.56641,
+      "mean_logit_diff": 0.060295,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.014391
+    },
+    {
+      "prompt": "json_structured",
+      "tokens": 924,
+      "precision": "FP16",
+      "max_logit_diff": 0.0,
+      "mean_logit_diff": 0.0,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.0
+    },
+    {
+      "prompt": "json_structured",
+      "tokens": 924,
+      "precision": "INT8",
+      "max_logit_diff": 0.9043,
+      "mean_logit_diff": 0.090519,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.00923
+    },
+    {
+      "prompt": "multi_turn_chat",
+      "tokens": 602,
+      "precision": "FP16",
+      "max_logit_diff": 0.0,
+      "mean_logit_diff": 0.0,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.0
+    },
+    {
+      "prompt": "multi_turn_chat",
+      "tokens": 602,
+      "precision": "INT8",
+      "max_logit_diff": 1.02344,
+      "mean_logit_diff": 0.114393,
+      "token_mismatch_rate": 0.0,
+      "kl_div": 0.024838
+    }
+  ],
+  "edge_tests": {
+    "one_token_mutation_invalidates_hash": true,
+    "model_version_change_detected": true
+  }
+}

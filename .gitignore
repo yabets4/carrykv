@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+client_cache/*.ckv
+.venv/
+venv/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+bw_mbps,normal_p50_ms,normal_p95_ms,interrupted_total_ms,bytes_sent_normal,bytes_sent_resumed,retransmitted_verified_bytes,resume_integrity_ok
+20,15710.5,15723.8,15748.8,39170563,39170563,0,True
+50,6318.0,6324.3,6347.8,39170563,39170563,0,True
+100,3173.4,3179.5,3214.2,39170563,39170563,0,True
+500,659.8,672.0,707.2,39170563,39170563,0,True

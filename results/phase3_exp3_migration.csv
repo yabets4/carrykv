@@ -1,0 +1,5 @@
+policy,turns,hits,misses,hit_rate,total_bytes_mb,mig_p50_ms,mig_p95_ms
+sticky,10,10,0,1.0,6.18,52.0,52.0
+round_robin,10,0,10,0.0,165.33,139.26,6012.78
+random,10,3,7,0.3,163.47,114.52,6094.42
+explicit_migration,10,9,1,0.9,83.59,52.0,3451.5

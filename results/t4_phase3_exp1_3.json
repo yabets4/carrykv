@@ -1,0 +1,163 @@
+{
+  "exp1_2": [
+    {
+      "ctx_target": 4096,
+      "actual_tokens": 3856,
+      "arch": "A_sticky_server",
+      "recovery_p50_ms": 591.16,
+      "recovery_p95_ms": 596.14,
+      "recovery_std_ms": 5.09,
+      "restore_p50_ms": 0.0,
+      "bytes_transferred": 0,
+      "recompute_tokens": 3856,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 4096,
+      "actual_tokens": 3856,
+      "arch": "B_shared_server",
+      "recovery_p50_ms": 480.27,
+      "recovery_p95_ms": 484.51,
+      "recovery_std_ms": 23.79,
+      "restore_p50_ms": 355.68,
+      "bytes_transferred": 39170659,
+      "recompute_tokens": 0,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 4096,
+      "actual_tokens": 3856,
+      "arch": "C_carrykv_hybrid",
+      "recovery_p50_ms": 3593.27,
+      "recovery_p95_ms": 3791.84,
+      "recovery_std_ms": 105.7,
+      "restore_p50_ms": 346.64,
+      "bytes_transferred": 39170659,
+      "recompute_tokens": 0,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 8192,
+      "actual_tokens": 7711,
+      "arch": "A_sticky_server",
+      "recovery_p50_ms": 1477.13,
+      "recovery_p95_ms": 1540.57,
+      "recovery_std_ms": 33.97,
+      "restore_p50_ms": 0.0,
+      "bytes_transferred": 0,
+      "recompute_tokens": 7711,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 8192,
+      "actual_tokens": 7711,
+      "arch": "B_shared_server",
+      "recovery_p50_ms": 888.13,
+      "recovery_p95_ms": 889.9,
+      "recovery_std_ms": 3.32,
+      "restore_p50_ms": 665.43,
+      "bytes_transferred": 74316194,
+      "recompute_tokens": 0,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 8192,
+      "actual_tokens": 7711,
+      "arch": "C_carrykv_hybrid",
+      "recovery_p50_ms": 6827.79,
+      "recovery_p95_ms": 7032.58,
+      "recovery_std_ms": 121.78,
+      "restore_p50_ms": 706.38,
+      "bytes_transferred": 74316194,
+      "recompute_tokens": 0,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 16384,
+      "actual_tokens": 15425,
+      "arch": "A_sticky_server",
+      "recovery_p50_ms": 4072.68,
+      "recovery_p95_ms": 4085.82,
+      "recovery_std_ms": 14.35,
+      "restore_p50_ms": 0.0,
+      "bytes_transferred": 0,
+      "recompute_tokens": 15425,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 16384,
+      "actual_tokens": 15425,
+      "arch": "B_shared_server",
+      "recovery_p50_ms": 1675.48,
+      "recovery_p95_ms": 1722.95,
+      "recovery_std_ms": 30.22,
+      "restore_p50_ms": 1292.98,
+      "bytes_transferred": 143329959,
+      "recompute_tokens": 0,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    },
+    {
+      "ctx_target": 16384,
+      "actual_tokens": 15425,
+      "arch": "C_carrykv_hybrid",
+      "recovery_p50_ms": 13080.69,
+      "recovery_p95_ms": 13082.17,
+      "recovery_std_ms": 8.23,
+      "restore_p50_ms": 1328.0,
+      "bytes_transferred": 143329959,
+      "recompute_tokens": 0,
+      "success_rate": 1.0,
+      "exact_match_rate": 1.0
+    }
+  ],
+  "exp3": [
+    {
+      "policy": "sticky",
+      "turns": 10,
+      "hits": 10,
+      "misses": 0,
+      "hit_rate": 1.0,
+      "total_bytes_mb": 6.18,
+      "mig_p50_ms": 52.0,
+      "mig_p95_ms": 52.0
+    },
+    {
+      "policy": "round_robin",
+      "turns": 10,
+      "hits": 0,
+      "misses": 10,
+      "hit_rate": 0.0,
+      "total_bytes_mb": 165.33,
+      "mig_p50_ms": 139.26,
+      "mig_p95_ms": 6012.78
+    },
+    {
+      "policy": "random",
+      "turns": 10,
+      "hits": 3,
+      "misses": 7,
+      "hit_rate": 0.3,
+      "total_bytes_mb": 163.47,
+      "mig_p50_ms": 114.52,
+      "mig_p95_ms": 6094.42
+    },
+    {
+      "policy": "explicit_migration",
+      "turns": 10,
+      "hits": 9,
+      "misses": 1,
+      "hit_rate": 0.9,
+      "total_bytes_mb": 83.59,
+      "mig_p50_ms": 52.0,
+      "mig_p95_ms": 3451.5
+    }
+  ]
+}

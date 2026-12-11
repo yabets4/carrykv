@@ -1,0 +1,173 @@
+{
+  "exp4": [
+    {
+      "concurrency": 10,
+      "arch": "A_sticky_vram",
+      "vram_used_mb": 5490.0,
+      "host_ram_mb": 0.0,
+      "client_storage_mb": 0.0,
+      "hit_rate": 1.0,
+      "evictions": 0,
+      "recomputes": 0,
+      "p50_ms": 576.0,
+      "p95_ms": 576.0,
+      "throughput_rps": 1.736,
+      "exceeds_t4_vram": false
+    },
+    {
+      "concurrency": 10,
+      "arch": "B_shared_ram",
+      "vram_used_mb": 4384.4,
+      "host_ram_mb": 391.7,
+      "client_storage_mb": 0.0,
+      "hit_rate": 1.0,
+      "evictions": 0,
+      "recomputes": 0,
+      "p50_ms": 1175.9,
+      "p95_ms": 1175.9,
+      "throughput_rps": 0.85,
+      "exceeds_t4_vram": false
+    },
+    {
+      "concurrency": 10,
+      "arch": "C_carrykv_hybrid",
+      "vram_used_mb": 5490.0,
+      "host_ram_mb": 0.0,
+      "client_storage_mb": 391.7,
+      "hit_rate": 1.0,
+      "evictions": 0,
+      "recomputes": 0,
+      "p50_ms": 576.0,
+      "p95_ms": 576.0,
+      "throughput_rps": 1.736,
+      "exceeds_t4_vram": false
+    },
+    {
+      "concurrency": 50,
+      "arch": "A_sticky_vram",
+      "vram_used_mb": 9912.3,
+      "host_ram_mb": 0.0,
+      "client_storage_mb": 0.0,
+      "hit_rate": 1.0,
+      "evictions": 0,
+      "recomputes": 0,
+      "p50_ms": 576.0,
+      "p95_ms": 576.0,
+      "throughput_rps": 1.736,
+      "exceeds_t4_vram": false
+    },
+    {
+      "concurrency": 50,
+      "arch": "B_shared_ram",
+      "vram_used_mb": 4384.4,
+      "host_ram_mb": 1958.5,
+      "client_storage_mb": 0.0,
+      "hit_rate": 1.0,
+      "evictions": 0,
+      "recomputes": 0,
+      "p50_ms": 1175.9,
+      "p95_ms": 1175.9,
+      "throughput_rps": 0.85,
+      "exceeds_t4_vram": false
+    },
+    {
+      "concurrency": 50,
+      "arch": "C_carrykv_hybrid",
+      "vram_used_mb": 6595.5,
+      "host_ram_mb": 0.0,
+      "client_storage_mb": 1958.5,
+      "hit_rate": 0.4,
+      "evictions": 30,
+      "recomputes": 0,
+      "p50_ms": 4560.2,
+      "p95_ms": 4560.2,
+      "throughput_rps": 0.337,
+      "exceeds_t4_vram": false
+    },
+    {
+      "concurrency": 100,
+      "arch": "A_sticky_vram",
+      "vram_used_mb": 13560.8,
+      "host_ram_mb": 0.0,
+      "client_storage_mb": 0.0,
+      "hit_rate": 0.83,
+      "evictions": 17,
+      "recomputes": 17,
+      "p50_ms": 576.0,
+      "p95_ms": 1260.3,
+      "throughput_rps": 1.444,
+      "exceeds_t4_vram": true
+    },
+    {
+      "concurrency": 100,
+      "arch": "B_shared_ram",
+      "vram_used_mb": 4384.4,
+      "host_ram_mb": 3917.1,
+      "client_storage_mb": 0.0,
+      "hit_rate": 1.0,
+      "evictions": 0,
+      "recomputes": 0,
+      "p50_ms": 1175.9,
+      "p95_ms": 1175.9,
+      "throughput_rps": 0.85,
+      "exceeds_t4_vram": false
+    },
+    {
+      "concurrency": 100,
+      "arch": "C_carrykv_hybrid",
+      "vram_used_mb": 6595.5,
+      "host_ram_mb": 0.0,
+      "client_storage_mb": 3917.1,
+      "hit_rate": 0.2,
+      "evictions": 80,
+      "recomputes": 0,
+      "p50_ms": 4560.2,
+      "p95_ms": 4560.2,
+      "throughput_rps": 0.266,
+      "exceeds_t4_vram": false
+    }
+  ],
+  "exp5": [
+    {
+      "bw_mbps": 20,
+      "normal_p50_ms": 15710.5,
+      "normal_p95_ms": 15723.8,
+      "interrupted_total_ms": 15748.8,
+      "bytes_sent_normal": 39170563,
+      "bytes_sent_resumed": 39170563,
+      "retransmitted_verified_bytes": 0,
+      "resume_integrity_ok": true
+    },
+    {
+      "bw_mbps": 50,
+      "normal_p50_ms": 6318.0,
+      "normal_p95_ms": 6324.3,
+      "interrupted_total_ms": 6347.8,
+      "bytes_sent_normal": 39170563,
+      "bytes_sent_resumed": 39170563,
+      "retransmitted_verified_bytes": 0,
+      "resume_integrity_ok": true
+    },
+    {
+      "bw_mbps": 100,
+      "normal_p50_ms": 3173.4,
+      "normal_p95_ms": 3179.5,
+      "interrupted_total_ms": 3214.2,
+      "bytes_sent_normal": 39170563,
+      "bytes_sent_resumed": 39170563,
+      "retransmitted_verified_bytes": 0,
+      "resume_integrity_ok": true
+    },
+    {
+      "bw_mbps": 500,
+      "normal_p50_ms": 659.8,
+      "normal_p95_ms": 672.0,
+      "interrupted_total_ms": 707.2,
+      "bytes_sent_normal": 39170563,
+      "bytes_sent_resumed": 39170563,
+      "retransmitted_verified_bytes": 0,
+      "resume_integrity_ok": true
+    }
+  ],
+  "t4_vram_cap_4k": 83
+}

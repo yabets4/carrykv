@@ -1,0 +1,10 @@
+concurrency,arch,vram_used_mb,host_ram_mb,client_storage_mb,hit_rate,evictions,recomputes,p50_ms,p95_ms,throughput_rps,exceeds_t4_vram
+10,A_sticky_vram,5490.0,0.0,0.0,1.0,0,0,576.0,576.0,1.736,False
+10,B_shared_ram,4384.4,391.7,0.0,1.0,0,0,1175.9,1175.9,0.85,False
+10,C_carrykv_hybrid,5490.0,0.0,391.7,1.0,0,0,576.0,576.0,1.736,False
+50,A_sticky_vram,9912.3,0.0,0.0,1.0,0,0,576.0,576.0,1.736,False
+50,B_shared_ram,4384.4,1958.5,0.0,1.0,0,0,1175.9,1175.9,0.85,False
+50,C_carrykv_hybrid,6595.5,0.0,1958.5,0.4,30,0,4560.2,4560.2,0.337,False
+100,A_sticky_vram,13560.8,0.0,0.0,0.83,17,17,576.0,1260.3,1.444,True
+100,B_shared_ram,4384.4,3917.1,0.0,1.0,0,0,1175.9,1175.9,0.85,False
+100,C_carrykv_hybrid,6595.5,0.0,3917.1,0.2,80,0,4560.2,4560.2,0.266,False
