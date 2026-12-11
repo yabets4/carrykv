@@ -109,7 +109,9 @@ Dockerfile           # Reproducible CUDA 12.4 + PyTorch container environment
 results/             # Preserved raw JSON and CSV outputs from GTX 860M and Tesla T4
 figures/             # Generated PNG & vector PDF analysis charts (fig1–fig8)
 REPORT.md            # Unified research report
-PAPER_CARRYKV.md     # Concise technical paper
+PAPER_CARRYKV.md     # Concise technical paper (Markdown)
+paper/main.tex       # LaTeX manuscript (ScholarXIV / arXiv / Overleaf ready)
+paper/references.bib # BibTeX bibliography
 LICENSE              # MIT License
 requirements.txt
 ```

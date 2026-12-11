@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}
+
+\title{\textbf{CarryKV: What If an AI Conversation Could Own Its Computational Memory?}}
+
+% TODO: Replace with your real name, affiliation, and email before submitting to ScholarXIV / arXiv.
+\author{
+  Author Name (\texttt{@yabets4}) \\
+  Independent Researcher \\
+  \texttt{https://github.com/yabets4/carrykv}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Modern Large Language Model (LLM) serving engines treat Key-Value (KV) caches as ephemeral, server-rented state inside GPU HBM or cluster-local memory pools. When a conversation goes idle for hours or days, servers evict its KV state, forcing either lossy context compaction or full prefix recomputation, while shared server caches introduce cross-tenant timing side-channels. We investigate \textbf{CarryKV}, an alternative ownership model in which the conversation itself (via client storage or user-controlled zero-egress object storage) retains authoritative, content-addressed, HMAC-authenticated KV cache blocks (\texttt{CKB2-SEC}, 256-token chunks, \texttt{INT8+Zstd}) while inference workers act as interchangeable compute nodes with ephemeral hot-block caches. Across empirical benchmarks on an NVIDIA Tesla T4 with \texttt{Qwen/Qwen2.5-1.5B-Instruct} (128--32,768 tokens) and analytical H100/\texttt{Llama-3.1-8B} modeling, we establish both the linear-regime bit-rate barrier that falsifies client-owned persistence for short contexts ($\le 8\text{K}$) under \$0.09/GB cloud egress, and the long-context quadratic-attention regime ($\ge 32\text{K}$) where hybrid client ownership reduces 20-turn continuation latency by $21.8\times$ (28.71\,s $\to$ 1.32\,s P50) and transfer volume by $39.9\times$ over full-cache uploads, outperforms T4 recomputation over WAN links $\ge 155.6$\,Mbps, and achieves 0\% top-1 token mismatch across five diverse prompts and 100\% 20-turn greedy token equivalence.
+\end{abstract}
+
+\section{Core Contribution and Scope}
+\textbf{Core Contribution.} CarryKV demonstrates that client-owned, block-level KV cache persistence (\texttt{CKB2-SEC}) reduces 20-turn continuation latency by $21.8\times$ (28.71\,s $\to$ 1.32\,s P50) and total transfer volume by $39.9\times$ (11.78\,GB $\to$ 295.2\,MB) over full-cache uploads, while outperforming full prefix recomputation at 32K context on \texttt{Qwen/Qwen2.5-1.5B-Instruct} (Tesla T4) over WAN links $\ge 155.6$\,Mbps with 0\% top-1 token mismatch across five prompts and 100\% 20-turn greedy token equivalence.
+
+To maintain strict scientific rigor, we separate \textbf{directly measured hardware results} (Tesla T4 with \texttt{Qwen/Qwen2.5-1.5B-Instruct} up to 32K tokens; GTX 860M with \texttt{SmolLM2-135M-Instruct} and Ollama) from \textbf{localhost TCP experiments} (paced loopback sockets) and \textbf{modeled projections} (20-turn lifecycle grids and H100/\texttt{Llama-3.1-8B} theoretical ceilings).
+
+\section{Architecture, Security, and Graceful Fallback}
+\begin{enumerate}
+  \item \textbf{Content-Addressed Block Store (\texttt{CKB2-SEC}):} Prefixes are chunked into 256-token blocks identified by $\text{SHA-256}(\text{prev\_hash} \parallel \text{token\_ids})$ and quantized per group ($g=64$) to \texttt{INT8} + \texttt{Zstd} ($2.4\times$--$3.3\times$ compression).
+  \item \textbf{Authenticated Ownership:} Each block is bound via \texttt{HMAC-SHA256} to \texttt{session\_id}, monotonic \texttt{epoch}, and a 16-hex \texttt{ModelFingerprint} (\texttt{model\_id}, \texttt{vocab\_size}, \texttt{num\_layers}, \texttt{num\_kv\_heads}, \texttt{head\_dim}, \texttt{rope\_theta}, \texttt{max\_position\_embeddings}). All 6 automated security tests (payload bit-flip, cross-session replay, stale epoch, RoPE mismatch, forged HMAC, and valid restore) pass.
+  \item \textbf{Graceful Fallback Path:} CarryKV does not assume single-device lock-in: (a) if a client drops offline or a block is corrupted, the server rejects the invalid HMAC/SHA-256 with \texttt{HTTP 422} and falls back to recomputation; (b) if a user switches devices, blocks sync via user-owned zero-egress storage (e.g., S3/R2) or fall back to recomputation; (c) if model weights or RoPE configs update, \texttt{ModelFingerprint} mismatch triggers \texttt{HTTP 422} and clean recomputation; (d) on worker crash, the client sends a hash manifest and uploads only missing blocks.
+\end{enumerate}
+
+\section{Measured Hardware Results (Tesla T4, \texttt{Qwen/Qwen2.5-1.5B-Instruct})}
+All measurements in Tables~\ref{tab:t4_single}, \ref{tab:audit}, and \ref{tab:recovery} were executed directly on an NVIDIA Tesla T4 (15.64\,GB VRAM, PyTorch 2.14.1+cu130, Transformers 5.24.1).
+
+\begin{table}[h]
+\centering
+\caption{Measured single-turn latency (ms) and WAN crossover on Tesla T4 (\texttt{Qwen2.5-1.5B-Instruct}).}
+\label{tab:t4_single}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Context (Tok) & \texttt{B: Recompute} P50/P95/P99 & \texttt{A: Retain} P50/P95 & \texttt{C: FP16} P50/P95 & \texttt{D: INT8+Zstd} P50/P95/P99 & \texttt{INT8+Zstd} Size & WAN Crossover \\
+\midrule
+4K (4,054)  & 731.4 / --- / ---          & ---          & 206.2 / ---     & 286.6 / --- / ---          & 40.76\,MB (2.85$\times$)  & 791.8\,Mbps \\
+8K (8,107)  & 1,720.7 / --- / ---        & 77.3 / ---   & 563.4 / ---     & 693.6 / --- / ---          & 77.05\,MB (3.02$\times$)  & 648.1\,Mbps \\
+16K (16,219)& 4,916.1 / 4,950.0 / 4,953.0& 108.8 / 135.1& 960.6 / 4,313.6 & 1,030.0 / 1,761.6 / 1,826.6& 148.20\,MB (3.14$\times$) & \textbf{329.5\,Mbps} \\
+32K (32,437)& \textbf{17,596.3} / 18,630.0 / 18,721.8 & 158.6 / 233.9 & 5,113.1 / 5,825.7 & \textbf{2,066.8} / 3,438.3 / 3,560.2 & 279.75\,MB (3.32$\times$) & \textbf{155.6\,Mbps} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Multi-prompt correctness audit across 5 diverse prompts (386--1,246 tokens, Tesla T4).}
+\label{tab:audit}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Precision & Max $|\Delta \text{logit}|$ & Mean $|\Delta \text{logit}|$ & Top-1 Mismatch Rate & Max KL Div. \\
+\midrule
+\texttt{FP16}       & 0.00000 & 0.000000 & 0.0000 (0\%) & 0.000000 \\
+\texttt{INT8+Zstd}  & 2.35156 & 0.060--0.274 & 0.0000 (0\%) & 0.089853 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition, naive per-group \texttt{INT4+Zstd} (2,035-token evaluation) degraded perplexity by $+18.79\%$ (KL = 8.656, 88.7\% top-1 agreement) and is unsuitable without transform coding. Changing a single prefix token invalidated the SHA-256 block hash (\texttt{True}), and changing model architecture altered \texttt{ModelFingerprint} (\texttt{True}).
+
+\begin{table}[h]
+\centering
+\caption{Worker crash recovery latency (P50 $\pm$ std, ms) over real localhost TCP sockets (3 trials).}
+\label{tab:recovery}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Context (Tok) & \texttt{A: Sticky} (Recompute) & \texttt{B: Shared Server} (10\,Gbps TCP) & \texttt{C: CarryKV} (100\,Mbps TCP) & Exact Match \\
+\midrule
+8K (7,711)   & 1,477.1 $\pm$ 34.0\,ms & \textbf{888.1 $\pm$ 3.3\,ms}  & 6,827.8 $\pm$ 121.8\,ms & 100\% \\
+16K (15,425) & 4,072.7 $\pm$ 14.3\,ms & \textbf{1,675.5 $\pm$ 30.2\,ms}& 13,080.7 $\pm$ 8.2\,ms  & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On 10, 50, and 100 concurrent 4K-token sessions, T4 VRAM (15.64\,GB) saturated at 83 FP16 sessions; at $N=100$, \texttt{A: Sticky VRAM} incurred 17 recomputations (1,260.3\,ms P95), \texttt{B: Shared RAM} served all 100 \texttt{INT8+Zstd} sessions in 3,917\,MB host RAM (1,175.9\,ms P95), and \texttt{C: CarryKV Hybrid} capped VRAM at 6,596\,MB (4,560.2\,ms P95 over 100\,Mbps WAN). On interrupted TCP transfers (50\% block drop across 20--500\,Mbps), CarryKV resumed with \textbf{0\,B wasted retransmission}.
+
+\section{Modeled Projections (Lifecycle Tail Latency and H100 Ceiling)}
+Table~\ref{tab:lifecycle} models a 20-turn 32K conversation (\texttt{INT8+Zstd}, 100\,Mbps, T4 \$0.526/hr, \$0.09/GB egress) parameterized by measured T4 per-turn encode/decode/prefill primitives.
+
+\begin{table}[h]
+\centering
+\caption{Modeled 20-turn lifecycle at 32K context (100\,Mbps, \texttt{INT8+Zstd}).}
+\label{tab:lifecycle}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Variant & Topology (Interval) & Transfer & P50 (ms) & P95 (ms) & P99 (ms) & Std (ms) & Cost \\
+\midrule
+\texttt{V1\_full\_upload} & 1-Worker (10\,s) & 11,778.7\,MB & 28,707.8 & 29,278.1 & 29,328.8 & 384.6 & \$0.5421 \\
+\texttt{V2\_inc\_stateless} & 1-Worker (10\,s) & 6,037.0\,MB & 28,719.8 & 29,290.1 & 29,340.8 & 384.6 & \$0.0390 \\
+\texttt{V3\_hybrid} (Hot) & 1-Worker (10\,s) & \textbf{295.2\,MB} & \textbf{1,318.7} & \textbf{1,318.7} & \textbf{1,318.7} & \textbf{0.0} & \textbf{\$0.0319} \\
+\texttt{V3\_hybrid} (3-Worker) & 3-Worker RR (10\,s) & \textbf{883.3\,MB} & \textbf{1,463.7} & 28,089.8 & 28,144.9 & 7,997.6 & \textbf{\$0.0327} \\
+\texttt{V3\_hybrid} (Cold) & Any (3,600\,s) & 6,037.0\,MB & 28,775.0 & 29,395.0 & 29,450.2 & 418.1 & \$0.0538 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Analytically, in the linear prefill regime on an H100 (\$2.50/hr, 35,000\,tok/s for \texttt{Llama-3.1-8B}), beating recomputation requires 39.6\,Gbps (FP16), 11.1\,Gbps (INT4), or 1.98\,Gbps (KVTC-$20\times$), and \$0.09/GB cloud egress makes 8K FP16 export $480\times$ costlier than recomputation (\$90.04 vs.\ \$0.188 per 1,000 continuations).
+
+\section{Related Work and Positioning}
+\textbf{PagedAttention/vLLM}~\cite{kwon2023vllm} and \textbf{SGLang RadixAttention}~\cite{zheng2024sglang} eliminate intra-GPU fragmentation and enable server-side prefix reuse. \textbf{LMCache}~\cite{cheng2024lmcache}, \textbf{CacheGen}~\cite{liu2024cachegen}, and \textbf{Mooncake}~\cite{qin2025mooncake} disaggregate KV storage across cluster DRAM/NVMe over 100--400\,Gbps RDMA; CarryKV instead targets 155+\,Mbps WAN and zero-server-storage durability. \textbf{KVTC}~\cite{staniszewski2025kvtc}, \textbf{KIVI}~\cite{liu2024kivi}, and \textbf{KVQuant}~\cite{hooper2024kvquant} achieve extreme KV compression ($20\times$--$40\times$ for KVTC); stacking KVTC onto \texttt{CKB2-SEC} blocks is direct future work. \textbf{kvstore}~\cite{kvstore2025} and \textbf{Quartermaster}~\cite{quartermaster2025} persist KV caches to server-managed local disk, whereas CarryKV transfers cryptographic ownership to the client across multiple workers with a user-time cost model. \textbf{SafeKV}~\cite{safekv2025} exposes timing side-channels in shared server-side KV caches, which CarryKV avoids by keeping durable state on the client. Finally, \textbf{CarryKV}~\cite{yoon2026carrykv} (Yoon, 2026) addresses relational memory binding in transformers rather than client-owned distributed inference persistence.
+
+\section{Figures}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig2_empirical_latency_crossover.pdf}
+  \caption{Measured \texttt{Qwen2.5-1.5B-Instruct} local TTFT (128--32K on Tesla T4) and 32K WAN bandwidth crossover (155.6\,Mbps for \texttt{INT8+Zstd}).}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.92\linewidth]{fig7_phase3_recovery_and_migration.pdf}
+  \caption{Measured worker crash recovery (\texttt{A: Sticky}, \texttt{B: Shared Server}, \texttt{C: CarryKV Hybrid}) and 3-worker migration policies at 8K context.}
+\end{figure}
+
+\section{Conclusion}
+CarryKV is \textbf{Partially Validated}. It should not replace LMCache or Mooncake inside well-provisioned cloud datacenters, but reframed around \emph{conversational memory ownership}, it enables zero-compaction, multi-day long-context ($\ge 32\text{K}$) continuity and cross-provider portability—especially when paired with zero-egress object storage (R2/S3/VPS NVMe).
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
